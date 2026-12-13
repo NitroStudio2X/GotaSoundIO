@@ -67,7 +67,7 @@ namespace GotaSoundIO.IO
         /// </summary>
         public int DeviceNumber { get; set; } = -1;
 
-
+        /*
         /// <summary>
         /// Creates a default WaveOut device
         /// Will use window callbacks if called from a GUI thread, otherwise function
@@ -103,6 +103,7 @@ namespace GotaSoundIO.IO
             this.callbackInfo = callbackInfo;
             //callbackInfo.Connect(callback);
         }
+        */
 
         /// <summary>
         /// Initialises the WaveOut device

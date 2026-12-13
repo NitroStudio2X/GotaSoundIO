@@ -122,7 +122,7 @@ namespace GotaSoundIO.Sound.Playback {
         public void Pause() {
             if (SoundOut.PlaybackState == PlaybackState.Paused) {
                 if (SoundOut as WaveOut != null) {
-                    (SoundOut as WaveOut).Resume();
+                    (SoundOut as WaveOut).Play();
                 }
             } else if (SoundOut.PlaybackState == PlaybackState.Playing) {
                 SoundOut.Pause();

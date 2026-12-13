@@ -16,7 +16,7 @@ namespace GotaSoundIO.IO
         /// <summary>
         /// Callback Strategy
         /// </summary>
-        public WaveCallbackStrategy Strategy { get; private set; }
+        // public WaveCallbackStrategy Strategy { get; private set; }
         /// <summary>
         /// Window Handle (if applicable)
         /// </summary>
@@ -25,23 +25,7 @@ namespace GotaSoundIO.IO
         //private WaveWindow waveOutWindow;
         //private WaveWindowNative waveOutWindowNative;
 
-        /// <summary>
-        /// Sets up a new WaveCallbackInfo for function callbacks
-        /// </summary>
-        public static WaveCallbackInfo FunctionCallback()
-        {
-            return new WaveCallbackInfo(WaveCallbackStrategy.FunctionCallback, IntPtr.Zero);
-        }
-
-        /// <summary>
-        /// Sets up a new WaveCallbackInfo to use a New Window
-        /// IMPORTANT: only use this on the GUI thread
-        /// </summary>
-        public static WaveCallbackInfo NewWindow()
-        {
-            return new WaveCallbackInfo(WaveCallbackStrategy.NewWindow, IntPtr.Zero);
-        }
-
+        /*
         /// <summary>
         /// Sets up a new WaveCallbackInfo to use an existing window
         /// IMPORTANT: only use this on the GUI thread
@@ -60,7 +44,7 @@ namespace GotaSoundIO.IO
             Strategy = strategy;
             Handle = handle;
         }
-
+        */
         //internal void Connect(WaveInterop.WaveCallback callback)
         //{
         //    if (Strategy == WaveCallbackStrategy.NewWindow)
@@ -76,10 +60,11 @@ namespace GotaSoundIO.IO
         //    }
         //}
 
-        internal MmResult WaveOutOpen(out IntPtr waveOutHandle, int deviceNumber, WaveFormat waveFormat, WaveInterop.WaveCallback callback)
+        /*
+        internal MmResult WaveOutOpen(out IntPtr waveOutHandle, int deviceNumber, WaveFormat waveFormat)
         {
             MmResult result;
-            if (Strategy == WaveCallbackStrategy.FunctionCallback)
+            /*if (Strategy == WaveCallbackStrategy.FunctionCallback)
             {
                 result = WaveInterop.waveOutOpen(out waveOutHandle, (IntPtr)deviceNumber, waveFormat, callback, IntPtr.Zero, WaveInterop.WaveInOutOpenFlags.CallbackFunction);
             }
@@ -87,7 +72,7 @@ namespace GotaSoundIO.IO
             {
                 result = WaveInterop.waveOutOpenWindow(out waveOutHandle, (IntPtr)deviceNumber, waveFormat, Handle, IntPtr.Zero, WaveInterop.WaveInOutOpenFlags.CallbackWindow);
             }
-            return result;
+            // return MmResult.NoError;
         }
 
         internal MmResult WaveInOpen(out IntPtr waveInHandle, int deviceNumber, WaveFormat waveFormat, WaveInterop.WaveCallback callback)
@@ -102,7 +87,8 @@ namespace GotaSoundIO.IO
                 result = WaveInterop.waveInOpenWindow(out waveInHandle, (IntPtr)deviceNumber, waveFormat, Handle, IntPtr.Zero, WaveInterop.WaveInOutOpenFlags.CallbackWindow);
             }
             return result;
-        }
+        } 
+        */
 
         //internal void Disconnect()
         //{
