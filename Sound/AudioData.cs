@@ -2,6 +2,7 @@
 using GotaSoundIO.Sound.Encoding;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -170,7 +171,6 @@ namespace GotaSoundIO.Sound {
                     block.FromFloatPCM(s.SubArray(j * samplesPerBlock, numSamples), encodingData, lS, lE);
                     Channels[i].Add(block);
                 }
-
             }
 
         }
